@@ -1,9 +1,11 @@
-import CollatzTerras.Basic
-import CollatzTerras.Identity
-import CollatzTerras.TrivialBound
-import CollatzTerras.RozierTerracol
-import CollatzTerras.Paradoxical
-import CollatzTerras.Remainder
-import CollatzTerras.Certificate
-import CollatzTerras.Syracuse
-import CollatzTerras.CSTC
+module
+
+public import CollatzTerras.Basic
+public import CollatzTerras.Identity
+public import CollatzTerras.TrivialBound
+public import CollatzTerras.RozierTerracol
+public import CollatzTerras.Paradoxical
+public import CollatzTerras.Remainder
+public import CollatzTerras.Certificate
+public import CollatzTerras.Syracuse
+public import CollatzTerras.CSTC

@@ -10,8 +10,12 @@
   from the series of log(1 − x) with remainder (`Real.abs_log_sub_add_sum_range_le`),
   with x = 1/2 (80 terms) and x = 1/4 (40 terms).
 -/
-import CollatzTerras.TrivialBound
-import CollatzTerras.Identity
+module
+
+public import CollatzTerras.TrivialBound
+public import CollatzTerras.Identity
+
+@[expose] public section
 
 namespace Collatz
 

@@ -8,7 +8,11 @@
     5. `mul_logb_ne_int`          : k·log₂3 is never an integer for k > 0
     6. `first_crossing_envelope`  : envelope Z_k for a first crossing of k·log₂3
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Collatz
 

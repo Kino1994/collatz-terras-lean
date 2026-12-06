@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Collatz.Palomar.parity_iff_modEq",
+    "Collatz.Palomar.iterate_add_two_pow",
+    "Collatz.Palomar.sum_remainder",
+    "Collatz.Palomar.remainder_bounds",
+    "Collatz.Palomar.le_of_ones_then_zeros",
+    "Collatz.Palomar.two_pow_le_of_le_iterate",
+    "Collatz.Palomar.harmonic_mean_le"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

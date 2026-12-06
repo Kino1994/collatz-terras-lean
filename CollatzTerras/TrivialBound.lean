@@ -2,7 +2,11 @@
   Trivial bound for the envelope:  Z_k ≤ k / (3·(2^{δ_k} − 1)),  δ_k = ⌈kα⌉ − kα.
   To first order this is the bound H(j) of Rozier–Terracol (Cor. 4.4, Eliahou's method).
 -/
-import CollatzTerras.Basic
+module
+
+public import CollatzTerras.Basic
+
+@[expose] public section
 
 namespace Collatz
 

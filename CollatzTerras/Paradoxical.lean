@@ -4,7 +4,11 @@
   hence if T^j(n) ≥ n then 2^j ≤ 3^q ∏ (1 + 1/(3 m_i)).
   Combined with `rt_cor43` and `rt_cor44` this gives Corollaries 4.3–4.4 for actual orbits.
 -/
-import CollatzTerras.RozierTerracol
+module
+
+public import CollatzTerras.RozierTerracol
+
+@[expose] public section
 
 namespace Collatz
 
@@ -60,9 +64,9 @@ lemma card_filter_odd (j n : ℕ) :
     simp only [oddCount]
     by_cases h : T^[j] n % 2 = 0
     · have h' : ¬ (T^[j] n % 2 ≠ 0) := by simpa using h
-      rw [if_neg h', if_pos h, ih, add_zero]
+      rw [ite_eq_right h', ite_eq_left h, ih, add_zero]
     · have h' : T^[j] n % 2 ≠ 0 := h
-      rw [if_pos h', if_neg h, card_insert_of_notMem (by simp), ih]
+      rw [ite_eq_left h', ite_eq_right h, card_insert_of_notMem (by simp), ih]
 
 /-- **R–T Theorem 4.2, dynamical part.** If T^j(n) ≥ n, then
     2^j ≤ 3^q · ∏_{k<j odd} (1 + 1/(3 T^k n)), where q is the number of odd steps. -/

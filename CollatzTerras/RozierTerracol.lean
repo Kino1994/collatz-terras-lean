@@ -3,7 +3,11 @@
   the inequalities behind Theorem 4.2 and Corollaries 4.3–4.4, and the corollary
   "the first crossing of a large orbit gives a convergent of log₂3".
 -/
-import CollatzTerras.Basic
+module
+
+public import CollatzTerras.Basic
+
+@[expose] public section
 
 namespace Collatz
 

@@ -3,7 +3,11 @@
      B_k / (2^{A_k} − 3^k)  =  Σ_{i<k} 2^{D_i} / (3·(2^{D_k} − 1)),   D_i = A_i − i·log₂3,
   where B_k = Σ_{i<k} 3^{k−1−i} 2^{A_i} (written as 3^k/3^{i+1} to avoid subtraction in ℕ).
 -/
-import CollatzTerras.Basic
+module
+
+public import CollatzTerras.Basic
+
+@[expose] public section
 
 namespace Collatz
 

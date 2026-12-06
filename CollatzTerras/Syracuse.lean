@@ -10,7 +10,11 @@
   The hypothesis n ≥ 2^71 is an explicit assumption (Barina's computational verification of
   the Collatz conjecture below 2^71); it is not proved here.
 -/
-import CollatzTerras.Certificate
+module
+
+public import CollatzTerras.Certificate
+
+@[expose] public section
 
 namespace Collatz
 
@@ -28,7 +32,7 @@ def Asyr (k n : ℕ) : ℕ := ∑ i ∈ range k, aSyr i n
 lemma two_pow_mul_U (m : ℕ) : 2 ^ (padicValNat 2 (3 * m + 1)) * U m = 3 * m + 1 := by
   unfold U
   rw [mul_comm]
-  exact Nat.div_mul_cancel pow_padicValNat_dvd
+  exact Nat.div_mul_cancel (by rw [Nat.padicValNat_def]; exact pow_multiplicity_dvd 2 (3 * m + 1))
 
 /-- **Syracuse formula.** 2^{A_k} U^k(n) = 3^k n + B_k. -/
 theorem syracuse_formula (k n : ℕ) :

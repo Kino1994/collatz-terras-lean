@@ -7,7 +7,11 @@
     · `cstc_weak_of_ones_then_zeros`         : for a parity vector 1^q 0^{k−q} with 3^q < 2^k,
                                                T^k(n) ≤ n (Rozier–Terracol, Lemma A.1, d ≥ 1)
 -/
-import CollatzTerras.Remainder
+module
+
+public import CollatzTerras.Remainder
+
+@[expose] public section
 
 namespace CoefficientStoppingTimeConjecture
 
@@ -41,9 +45,9 @@ lemma oddStepCount_eq (n k : ℕ) : oddStepCount n k = Collatz.oddCount k n := b
       rw [Finset.range_add_one, Finset.filter_insert]
       by_cases h : Collatz.T^[k] n % 2 = 0
       · have h1 : ¬ (shortcutCollatz^[k] n % 2 = 1) := by rw [shortcutCollatz_eq]; omega
-        rw [if_neg h1, if_pos h, add_zero]
+        rw [ite_eq_right h1, ite_eq_left h, add_zero]
       · have h1 : shortcutCollatz^[k] n % 2 = 1 := by rw [shortcutCollatz_eq]; omega
-        rw [if_pos h1, if_neg h, Finset.card_insert_of_notMem (by simp)]
+        rw [ite_eq_left h1, ite_eq_right h, Finset.card_insert_of_notMem (by simp)]
     rw [e, ih]
     rfl
 

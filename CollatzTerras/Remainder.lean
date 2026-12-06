@@ -6,7 +6,11 @@
     · `rt_thm24`       (3^q−2^q)/2^j ≤ E_j(n) ≤ (3^q−2^q)/2^q    (R–T Theorem 2.4)
     · `rt_lemmaA1`     parity vector 1^q 0^{j−q} with 3^q < 2^j ⇒ T^j(n) ≤ n (R–T Lemma A.1, d ≥ 1)
 -/
-import CollatzTerras.Basic
+module
+
+public import CollatzTerras.Basic
+
+@[expose] public section
 
 namespace Collatz
 
@@ -34,9 +38,8 @@ lemma T_add (n j t : ℕ) :
   set X := 2 ^ j * t
   unfold T
   split_ifs with h1 h2 h2 <;> try omega
-  all_goals
-    have : 2 ^ j * (3 * t) = 3 * X := by simp only [X]; ring
-    omega
+  have : 2 ^ j * (3 * t) = 3 * X := by simp only [X]; ring
+  omega
 
 /-- **Terras, exact affine form.** T^j(n + 2^j t) = T^j(n) + 3^q t, and q does not change. -/
 theorem iterate_T_add (j : ℕ) : ∀ n t : ℕ,
@@ -102,9 +105,9 @@ theorem rt_lemma25 (j : ℕ) : ∑ n ∈ range (2 ^ j), E j n = j * 2 ^ j / 4 :=
       rw [add_comm (2 ^ j) n, E_succ, E_succ, E_periodic]
       by_cases h : (T^[j] n) % 2 = 0
       · have h' : ¬ (T^[j] (n + 2 ^ j)) % 2 = 0 := by rw [parity_flip]; simpa using h
-        rw [if_pos h, if_neg h']; ring
+        rw [ite_eq_left h, ite_eq_right h']; ring
       · have h' : (T^[j] (n + 2 ^ j)) % 2 = 0 := (parity_flip j n).mpr h
-        rw [if_neg h, if_pos h']; ring
+        rw [ite_eq_right h, ite_eq_left h']; ring
     rw [sum_congr rfl this, sum_add_distrib, ← mul_sum, ih, sum_const, card_range, nsmul_eq_mul]
     push_cast
     ring
@@ -154,7 +157,7 @@ lemma E_all_odd (q n : ℕ) (h : ∀ i < q, (T^[i] n) % 2 ≠ 0) :
     obtain ⟨h1, h2⟩ := ih (fun i hi => h i (by omega))
     have hq := h q (by omega)
     refine ⟨by simp [oddCount, h1, hq], ?_⟩
-    rw [E_succ, if_neg hq, h2]
+    rw [E_succ, ite_eq_right hq, h2]
     simp only [pow_succ]; field_simp; ring
 
 lemma E_after_evens (q s n : ℕ) (h : ∀ i, q ≤ i → i < q + s → (T^[i] n) % 2 = 0) :
@@ -166,7 +169,7 @@ lemma E_after_evens (q s n : ℕ) (h : ∀ i, q ≤ i → i < q + s → (T^[i] n
     have he := h (q + s) (by omega) (by omega)
     rw [← add_assoc]
     refine ⟨by simp [oddCount, h1, he], ?_⟩
-    rw [E_succ, if_pos he, h2, pow_succ]; field_simp
+    rw [E_succ, ite_eq_left he, h2, pow_succ]; field_simp
 
 /-- **R–T Lemma A.1 (case d ≥ 1, elementary).** If the parity vector of length j is 1^q 0^{j−q}
     and the coefficient is < 1 (3^q < 2^j), then T^j(n) ≤ n: there is no acyclic paradoxical

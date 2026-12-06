@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Terras periodicity and the Rozier–Terracol bounds for the Collatz map"
+  description: >-
+    A Lean 4 / Mathlib formalization of structural results on the shortcut Collatz (Terras) map
+    T(n) = n/2 (n even), (3n+1)/2 (n odd). It proves Terras' theorem that two integers share
+    their first k parities exactly when they are congruent modulo 2^k, together with the exact
+    affine periodicity T^j(n + 2^j t) = T^j(n) + 3^q t. Writing T^j(n) = (3^q/2^j) n + E_j(n),
+    it formalizes the Rozier–Terracol results on the remainder E_j(n): its mean j/4 over a
+    period (Lemma 2.5) and the bounds (3^q − 2^q)/2^j ≤ E_j(n) ≤ (3^q − 2^q)/2^q
+    (Theorem 2.4). For paradoxical orbit segments (T^j(n) ≥ n although 3^q < 2^j) it proves
+    the product inequality 2^j ≤ 3^q ∏(1 + 1/(3m)) over the odd iterates m (from the proof of
+    Theorem 4.2) and the resulting bound q/S ≤ 1/(2^{j/q} − 3) on their harmonic mean
+    (Corollaries 4.3–4.4), and the acyclic case of Lemma A.1: a parity vector 1^q 0^{j−q} with
+    3^q < 2^j forces T^j(n) ≤ n. These are formalizations of published results; no new mathematics is claimed.
+  authors: ["Kino1994"]
+  responsible_maintainers: ["Kino1994"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Paradoxical behavior in Collatz sequences"
+    authors: ["Olivier Rozier", "Claude Terracol"]
+    id: "arXiv:2502.00948"
+    type: "paper"
+    location: "arXiv v5: Theorem 2.4, Lemma 2.5, proof of Theorem 4.2, Corollaries 4.3–4.4, Lemma A.1"
+    relationship: "formalizes"
+    note: >-
+      Lemma A.1 is formalized in its acyclic case (T^j(n) = n + d with d ≥ 1, the elementary
+      part of its proof); the circuit case T^j(n) = n, which the paper settles by citing
+      transcendence results, is not formalized. Theorem 4.2 is represented by the product
+      inequality from its proof, and Corollaries 4.3–4.4 by the bound h ≤ 1/(2^{j/q} − 3)
+      derived at the start of the proof of Corollary 4.4. Published as Discrete Math. 349
+      (2026) 115167.
+    author_endorsement: "not-contacted"
+  - title: "A stopping time problem on the positive integers"
+    authors: ["Riho Terras"]
+    id: "Acta Arithmetica 30 (1976), 241–252"
+    type: "paper"
+    location: "correspondence between parity vectors of length k and residues modulo 2^k"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11B83", "37P99"]
+
+status:
+  scope: >-
+    The seven theorems listed in comparator.json, for the shortcut Collatz map on ℕ. The
+    repository also contains further results (an explicit first-crossing envelope, a Farey
+    certificate and a conditional lower bound for a minimal counterexample) that are not part
+    of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Collatz.Palomar.parity_iff_modEq"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.Palomar.sum_remainder"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.Palomar.remainder_bounds"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "Collatz.Palomar.harmonic_mean_le"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4 + Mathlib with the Lean compiler as checker; no Lean-specific plugins."
+      prompting_notes: >-
+        The Lean proofs were written by an AI agent working under the direction of the author,
+        who chose the results to formalize and checked the statements against the sources.
+  notes: "AI-assisted formalization; every proof is checked by the Lean kernel."
+
+fidelity:
+  divergences: >-
+    The map is the shortcut map T(n) = (3n+1)/2 for odd n, as in both sources. E_j(n) is
+    defined as a real number. Lemma 2.5 sums over 0 ≤ n < 2^j instead of 1 ≤ n ≤ 2^j (equal
+    by periodicity). The orbit statements do not require n > 2 or exclude the trivial cycle,
+    so they are slightly more general than the paper's notion of a paradoxical sequence.
+    Lemma A.1, Theorem 4.2 and Corollaries 4.3–4.4 are represented as described in the
+    source note.
+
+review:
+  status: "self-assessed"
+  notes: "Statements checked by the author against the cited papers; proofs checked by Lean."
+
+alignment:
+  namespace: "Collatz.Palomar"
+  statements:
+    - source: "Terras 1976, parity vectors modulo 2^k"
+      lean: "Collatz.Palomar.parity_iff_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Terras 1976 (affine form of the iterates)"
+      lean: "Collatz.Palomar.iterate_add_two_pow"
+      module: "Challenge"
+      status: "proved"
+    - source: "Rozier–Terracol, Lemma 2.5"
+      lean: "Collatz.Palomar.sum_remainder"
+      module: "Challenge"
+      status: "proved"
+    - source: "Rozier–Terracol, Theorem 2.4"
+      lean: "Collatz.Palomar.remainder_bounds"
+      module: "Challenge"
+      status: "proved"
+    - source: "Rozier–Terracol, Lemma A.1 (acyclic case)"
+      lean: "Collatz.Palomar.le_of_ones_then_zeros"
+      module: "Challenge"
+      status: "proved"
+      note: "excludes T^j(n) = n + d with d ≥ 1; the circuit case is not covered"
+    - source: "Rozier–Terracol, proof of Theorem 4.2"
+      lean: "Collatz.Palomar.two_pow_le_of_le_iterate"
+      module: "Challenge"
+      status: "proved"
+    - source: "Rozier–Terracol, Corollaries 4.3–4.4"
+      lean: "Collatz.Palomar.harmonic_mean_le"
+      module: "Challenge"
+      status: "proved"

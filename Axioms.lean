@@ -1,4 +1,5 @@
--- Check: no theorem depends on sorryAx. Run: lake env lean Axioms.lean
+module
+
 import CollatzTerras
 #print axioms Collatz.affine_formula
 #print axioms Collatz.terras_modEq

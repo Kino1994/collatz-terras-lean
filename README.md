@@ -7,7 +7,7 @@ sequences, and a Farey/Eliahou-type lower bound for the first crossing of a mini
 Everything compiles with **no `sorry`**, no `native_decide` and no extra axioms:
 `lake env lean Axioms.lean` reports only `propext`, `Classical.choice` and `Quot.sound`.
 
-Toolchain: Lean `v4.33.1`, Mathlib `v4.33.1`.
+Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`. Every source file uses the Lean module system.
 
 ## Contents
 
@@ -44,6 +44,21 @@ argument; it is not a new mathematical result.
 `FormalConjectures/Paper/CoefficientStoppingTimeConjecture.lean`
 (google-deepmind/formal-conjectures PR #9204), copied verbatim.
 
+## Challenge / Solution
+
+`Challenge.lean` (imports only Mathlib) states seven of these results for the shortcut map, and
+`Solution.lean` proves them from the library; `comparator.json` lists them for
+[Comparator](https://github.com/leanprover/comparator). `formalization.yaml` records sources,
+scope, divergences from the papers and how the work was produced. In short:
+
+- Rozier–Terracol, Lemma 2.5 is summed over `0 ≤ n < 2^j` instead of `1 ≤ n ≤ 2^j` (equal by
+  periodicity of `E_j`).
+- Theorem 4.2 is represented by the product inequality from its proof, and Corollaries 4.3–4.4
+  by the bound `h ≤ 1/(2^{j/q} − 3)` derived at the start of the proof of Corollary 4.4.
+- Lemma A.1 is proved only in its acyclic case (`T^j(n) = n + d`, `d ≥ 1`); the circuit case
+  `T^j(n) = n`, which the paper settles by citing transcendence results, is not covered.
+- The orbit statements do not assume `n > 2` and do not exclude the trivial cycle.
+
 ## Build
 
 ```bash
@@ -55,12 +70,18 @@ lake env lean Axioms.lean
 ## References
 
 - R. Terras, *A stopping time problem on the positive integers*, Acta Arith. 30 (1976).
-- O. Rozier, C. Terracol, *Paradoxical behavior in Collatz sequences*, arXiv:2502.00948.
+- O. Rozier, C. Terracol, *Paradoxical behavior in Collatz sequences*, arXiv:2502.00948 (v5),
+  Discrete Math. 349 (2026) 115167.
 - S. Eliahou, *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*, Discrete Math. 118 (1993).
 - D. Barina, *Improved verification limit for the convergence of the Collatz conjecture*,
   J. Supercomputing (2025).
 
-The formalisation was written with AI assistance and checked by the Lean kernel.
+## Authorship and process
+
+Formalisation by Kino1994, who chose the results and checked the statements against the
+papers. The Lean proofs were written with an AI agent (Claude Code, model `claude-opus-5-5`)
+and are checked by the Lean kernel; no other review has taken place. No new mathematics is
+claimed: everything here formalizes published results.
 
 ## License
 
