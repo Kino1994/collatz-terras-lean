@@ -26,3 +26,5 @@ import CollatzTerras
 #print axioms Collatz.minimal_counterexample_bound
 #print axioms Collatz.syracuse_formula
 #print axioms Collatz.syracuse_bound
+#print axioms CoefficientStoppingTimeConjecture.coeff_stopping_time_le_stopping_time
+#print axioms CoefficientStoppingTimeConjecture.cstc_weak_of_ones_then_zeros

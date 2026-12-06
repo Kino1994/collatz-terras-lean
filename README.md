@@ -33,10 +33,16 @@ steps among the first `k`.
 | `no_smaller_fraction` | `Certificate.lean` | Farey certificate: `kα < p ≤ k(α + 1/(3·2^71 ln 2))` implies `k ≥ 72 057 431 991` |
 | `syracuse_formula` | `Syracuse.lean` | `2^{A_k} U^k(n) = 3^k n + B_k` for the Syracuse map `U` |
 | `syracuse_bound` | `Syracuse.lean` | if `n ≥ 2^71` and the coefficient `3^k/2^{A_k}` of the Syracuse orbit of `n` first drops below 1 at step `k` while `U^k(n) ≥ n`, then `k ≥ 72 057 431 991` |
+| `coeff_stopping_time_le_stopping_time` | `CSTC.lean` | τ(n) ≤ σ(n): the coefficient stopping time never exceeds the stopping time (Terras) |
+| `cstc_weak_of_ones_then_zeros` | `CSTC.lean` | parity vector `1^q 0^{k−q}` with `3^q < 2^k` gives `T^k(n) ≤ n` (Rozier–Terracol, Lemma A.1) |
 
 `n ≥ 2^71` in `syracuse_bound` is an explicit **hypothesis** (the range of Barina's computational
 verification); it is not proved here. The numerical bound reproduces the classical Eliahou-type
 argument; it is not a new mathematical result.
+
+`CSTC.lean` states these two results with the definitions of
+`FormalConjectures/Paper/CoefficientStoppingTimeConjecture.lean`
+(google-deepmind/formal-conjectures PR #9204), copied verbatim.
 
 ## Build
 

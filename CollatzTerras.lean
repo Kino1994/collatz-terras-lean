@@ -6,3 +6,4 @@ import CollatzTerras.Paradoxical
 import CollatzTerras.Remainder
 import CollatzTerras.Certificate
 import CollatzTerras.Syracuse
+import CollatzTerras.CSTC
