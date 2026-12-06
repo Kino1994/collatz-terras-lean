@@ -42,7 +42,13 @@ sources:
     relationship: "formalizes"
     author_endorsement: "n/a"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool"
+    relationship: "independent"
+    note: "Terras and Rozier–Terracol Theorem 2.4, Lemma 2.5 (Collatz/Terras.lean, Collatz/RozierTerracolParadox.lean)."
+  - id: "https://github.com/rwst/lean-code"
+    relationship: "independent"
+    note: "Larger Rozier–Terracol development, including the product identity behind Theorem 4.2 and its harmonic-mean forms (RT/ProductIdentity.lean)."
 
 classification:
   arxiv: ["math.NT", "math.DS"]
@@ -80,7 +86,18 @@ automation:
       prompting_notes: >-
         The Lean proofs were written by an AI agent working under the direction of the author,
         who chose the results to formalize and checked the statements against the sources.
-  notes: "AI-assisted formalization; every proof is checked by the Lean kernel."
+    - method: "other"
+      models: ["ChatGPT", "Claude (claude.ai chat)"]
+      framework: "chat interfaces"
+      tool_setup: "Exploratory conversations about the Collatz problem, before any Lean code."
+      prompting_notes: >-
+        These conversations suggested directions (first-crossing envelope, Eliahou-type bound,
+        Rozier–Terracol) that the author then checked against the literature. They produced
+        no Lean code and none of the compared statements.
+  notes: >-
+    AI-assisted formalization. All Lean code (originally written in the author's private
+    research repository, then translated to English and ported to Lean v4.36.0) was written
+    with Claude Code; every proof is checked by the Lean kernel.
 
 fidelity:
   divergences: >-

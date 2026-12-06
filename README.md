@@ -59,6 +59,22 @@ scope, divergences from the papers and how the work was produced. In short:
   `T^j(n) = n`, which the paper settles by citing transcendence results, is not covered.
 - The orbit statements do not assume `n > 2` and do not exclude the trivial cycle.
 
+## Related formalizations
+
+These results were already formalized elsewhere; this repository is an independent development,
+not the first one:
+
+- [LeanPool/lean-pool](https://github.com/LeanPool/lean-pool): Terras (`Collatz/Terras.lean`) and
+  Rozier–Terracol Theorem 2.4, Lemmas 2.5 and 3.1, Theorem 3.2 and Corollary 3.3
+  (`Collatz/RozierTerracolParadox.lean`).
+- [rwst/lean-code](https://github.com/rwst/lean-code): a much larger Rozier–Terracol development,
+  including the exact product identity behind Theorem 4.2 and its harmonic-mean forms
+  (`RT/ProductIdentity.lean`), and results on circuits and paradoxical sequences
+  (`paradoxical/`).
+- [bohemian-miser/solve-collatz](https://github.com/bohemian-miser/solve-collatz) and
+  [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers): Terras'
+  parity results.
+
 ## Build
 
 ```bash
@@ -80,7 +96,9 @@ lake env lean Axioms.lean
 
 Formalisation by Kino1994, who chose the results and checked the statements against the
 papers. The Lean proofs were written with an AI agent (Claude Code, model `claude-opus-5-5`)
-and are checked by the Lean kernel; no other review has taken place. No new mathematics is
+and are checked by the Lean kernel; no other review has taken place. Earlier exploratory
+conversations with ChatGPT and with Claude (claude.ai) about the Collatz problem pointed to some
+of these directions; they produced none of the Lean code. No new mathematics is
 claimed: everything here formalizes published results.
 
 ## License
