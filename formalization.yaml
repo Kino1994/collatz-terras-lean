@@ -95,9 +95,12 @@ automation:
         Rozier–Terracol) that the author then checked against the literature. They produced
         no Lean code and none of the compared statements.
   notes: >-
-    AI-assisted formalization. All Lean code (originally written in the author's private
+    AI-assisted formalization. The original Lean code (written in the author's private
     research repository, then translated to English and ported to Lean v4.36.0) was written
-    with Claude Code; every proof is checked by the Lean kernel.
+    with Claude Code. The later DivisionPatterns.lean extension was written with Codex
+    and is outside the seven-theorem comparator scope above; every proof is checked
+    by the Lean kernel. It verifies conditional divergence criteria and finite bounds
+    on repeated expanding blocks; it does not exhibit a divergent seed.
 
 fidelity:
   divergences: >-
