@@ -29,3 +29,14 @@ import CollatzTerras
 #print axioms Collatz.syracuse_bound
 #print axioms CoefficientStoppingTimeConjecture.coeff_stopping_time_le_stopping_time
 #print axioms CoefficientStoppingTimeConjecture.cstc_weak_of_ones_then_zeros
+#print axioms Collatz.residue_formula
+#print axioms Collatz.code_eq_of_samePar
+#print axioms Collatz.residue_code_iff
+#print axioms Collatz.residue_code_injective
+#print axioms Collatz.descent_iff_residue
+#print axioms Collatz.residue_even_tail
+#print axioms Collatz.residue_branch_update
+#print axioms Collatz.descent_add_period
+#print axioms Collatz.descent_eventually_in_class
+#print axioms Collatz.residue_alone_collision
+#print axioms CoefficientStoppingTimeConjecture.stopping_iff_residue_at_coeff

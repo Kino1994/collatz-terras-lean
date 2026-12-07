@@ -4,8 +4,10 @@ Lean 4 + Mathlib formalisations of classical structural results on the Collatz (
 Terras' parity theorem, the affine formula, several results of Rozier and Terracol on paradoxical
 sequences, and a Farey/Eliahou-type lower bound for the first crossing of a minimal counterexample.
 
-Everything compiles with **no `sorry`**, no `native_decide` and no extra axioms:
+The proved library compiles with **no `sorry`**, no `native_decide` and no extra axioms:
 `lake env lean Axioms.lean` reports only `propext`, `Classical.choice` and `Quot.sound`.
+`Challenge.lean` contains the separate, intentional statement placeholders for Comparator;
+its `sorry` warnings are not dependencies of the library proofs.
 
 Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`. Every source file uses the Lean module system.
 
@@ -19,6 +21,10 @@ steps among the first `k`.
 | `affine_formula` | `Basic.lean` | `2^k · T^k(n) = 3^{oddCount k n} · n + ρ` for some `ρ : ℕ` |
 | `terras_modEq` | `Basic.lean` | **Terras (1976)**: `n` and `m` have the same parities in the first `k` steps iff `n ≡ m [MOD 2^k]` |
 | `terras_bijective` | `Basic.lean` | the parity vector `Fin (2^k) → (Fin k → Bool)` is a bijection |
+| `residue_code_iff`, `residue_code_injective` | `ResidueEncoding.lean` | at fixed shortcut length `k`, `(oddCount k n, residue k n)` determines exactly `n mod 2^k` |
+| `residue_branch_update` | `ResidueEncoding.lean` | replacing an even tail after a shared prefix of length `e` by an odd step updates the residual to `3*r + 2^e` |
+| `descent_add_period`, `descent_eventually_in_class` | `ResidueEncoding.lean` | descent transfers to larger representatives; coefficient contraction gives eventual descent in a class |
+| `stopping_iff_residue_at_coeff` | `ResidueEncoding.lean` | at the first coefficient crossing, actual first descent is equivalent to the full affine numerator inequality |
 | `iterate_T_add` | `Remainder.lean` | exact affine form: `T^j(n + 2^j t) = T^j(n) + 3^q t`, with the same `q` |
 | `mul_logb_ne_int` | `Basic.lean` | `k · log₂ 3` is not an integer for `k > 0` |
 | `first_crossing_envelope`, `threshold_le_Z` | `Basic.lean`, `Identity.lean` | the threshold `B_k / (2^{A_k} − 3^k)` of a first crossing is at most an explicit envelope `Z_k` |
@@ -43,6 +49,43 @@ argument; it is not a new mathematical result.
 `CSTC.lean` states these two results with the definitions of
 `FormalConjectures/Paper/CoefficientStoppingTimeConjecture.lean`
 (google-deepmind/formal-conjectures PR #9204), copied verbatim.
+
+## Residue encoding and MathOverflow 504279
+
+`ResidueEncoding.lean` verifies the algebraic core of the alternative encoding
+discussed in [MathOverflow 504279](https://mathoverflow.net/questions/504279).
+It defines the integer residual constructively and proves
+`2^k * T^[k](n) = 3^(oddCount k n) * n + residue k n`.
+For fixed `k`, the pair of odd count and residual is a complete encoding of the
+class modulo `2^k`. The residual alone is insufficient: `n=5` and `n=23`
+have residual `19` at shortcut length `5`, but different odd counts.
+This example does not refute the source's encoding at a fixed odd count.
+
+The source counts standard Collatz steps; this repository counts shortcut steps.
+For a prefix ending after a halving, `m` odd transitions and `e` halvings in
+the standard map correspond to `e` shortcut steps and `m` odd inputs.
+
+The complete unbounded row generator and its claimed actual stopping times
+are **not proved here**. Its residual update is verified under explicit shared
+prefix and even-tail hypotheses. The missing stopping-time condition is isolated
+as an exact equivalence in `stopping_iff_residue_at_coeff`: coefficient contraction
+alone does not supply the required residual inequality. This is the distinction
+behind [Terras's coefficient stopping time conjecture](https://mathworld.wolfram.com/CollatzStoppingTime.html).
+No new resolution of that conjecture or Collatz is claimed, and no LTS solution
+for `mo-504279` is submitted by this change.
+
+Reproduce the finite, non-formal audit of the source's generator with:
+
+```bash
+python3 scripts/check_residue_rows.py
+```
+
+It checks the least eligible representative and two successors in each generated
+class through `m=13`, and compares with independent, exhaustive direct-orbit
+enumeration of all classes through `m=9`. All arithmetic is integer arithmetic;
+these finite checks are not a proof for arbitrary `m`. The trivial start `n=1`
+is excluded from descent claims. Source algorithm credit: MathOverflow user140242,
+CC BY-SA 4.0; the Python adaptation includes attribution.
 
 ## Challenge / Solution
 

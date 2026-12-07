@@ -9,3 +9,4 @@ public import CollatzTerras.Remainder
 public import CollatzTerras.Certificate
 public import CollatzTerras.Syracuse
 public import CollatzTerras.CSTC
+public import CollatzTerras.ResidueEncoding
