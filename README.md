@@ -4,8 +4,10 @@ Lean 4 + Mathlib formalisations of classical structural results on the Collatz (
 Terras' parity theorem, the affine formula, several results of Rozier and Terracol on paradoxical
 sequences, and a Farey/Eliahou-type lower bound for the first crossing of a minimal counterexample.
 
-Everything compiles with **no `sorry`**, no `native_decide` and no extra axioms:
+The proved library compiles with **no `sorry`**, no `native_decide` and no extra axioms:
 `lake env lean Axioms.lean` reports only `propext`, `Classical.choice` and `Quot.sound`.
+`Challenge.lean` contains intentional Comparator statement placeholders; their
+`sorry` warnings are not dependencies of the library proofs.
 
 Toolchain: Lean `v4.36.0`, Mathlib `v4.36.0`. Every source file uses the Lean module system.
 
@@ -43,6 +45,40 @@ argument; it is not a new mathematical result.
 `CSTC.lean` states these two results with the definitions of
 `FormalConjectures/Paper/CoefficientStoppingTimeConjecture.lean`
 (google-deepmind/formal-conjectures PR #9204), copied verbatim.
+
+## Division patterns and a conditional divergence criterion
+
+`DivisionPatterns.lean` examines the proposed construction of divergent orbits
+by sustaining few halvings between odd terms. It proves two kinds of results:
+
+- **An actual-orbit sufficient condition:** for one fixed positive seed `n`, if
+  `Asyr k n <= (α - ε) * k` for every `k >= K₀`, with `ε > 0` and `α = log₂ 3`,
+  then for every bound `B` there is a `K` such that `U^[k](n) > B` for all `k >= K`.
+  This is divergence to infinity, not just large finite excursions.
+- **An obstruction to repeating expanding blocks:** if a fixed block has
+  `D*x(i+1) = C*x(i) + R`, with `D >= 2`, `C >= D`, `gcd(C,D)=1`, and `R > 0`,
+  then `k` repetitions require `D^k` to divide `(C-D)*x(0)+R`. Consequently,
+  `D^k <= (C-D)*x(0)+R`, so the block cannot repeat forever on natural numbers.
+
+The block obstruction follows from the exact invariant
+`D^k * ((C-D)*x(k)+R) = C^k * ((C-D)*x(0)+R)`.
+Collatz blocks have `C=3^m` and `D=2^a`, which are coprime. The theorem covers
+any fixed expanding affine block, including one starting after an initial transient
+(apply it to the shifted sequence). It does not exclude nonperiodic divergence.
+
+For one halving per transition the bound is `2^k <= n+1`. For the alternating
+pattern of one then two halvings, the block is `8*x(i+1) = 9*x(i)+5`, giving
+`8^k <= n+5`. `syracuse_one_two_length_bound` and
+`syracuse_not_forever_one_two` establish these alternating-pattern claims using
+the actual `aSyr` valuations of the orbit, not freely assigned exponents.
+
+**No seed satisfying the divergence criterion is supplied.** Neither this criterion
+nor the finite-pattern bounds prove or refute Collatz. They formalize elementary
+restrictions and identify the remaining obligation: exhibit one positive integer
+whose actual division counts satisfy the eventual average gap. They do not assert
+that the average-gap condition is necessary for every possible divergent orbit.
+
+Reproduce the proof checks with `lake build` and `lake env lean Axioms.lean`.
 
 ## Challenge / Solution
 
